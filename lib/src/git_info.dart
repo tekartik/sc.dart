@@ -5,6 +5,8 @@ import 'package:process_run/cmd_run.dart';
 import 'package:tekartik_sc/git.dart';
 import 'package:tekartik_sc/hg.dart';
 
+import 'git.dart' show gitHostToWebHost;
+
 /// Fields read by [githubRepoGetInfo] (`gh repo view --json`).
 const _githubJsonFields = [
   'nameWithOwner',
@@ -392,6 +394,7 @@ String formatByteSize(int size) {
 ///
 /// git@github.com:tekartik/sc.dart.git => https://github.com/tekartik/sc.dart
 /// ssh://git@gitlab.com/alexrx/script.dart => https://gitlab.com/alexrx/script.dart
+/// git@ssh.bitbucket.org:tka2k/sprite_winter => https://bitbucket.org/tka2k/sprite_winter
 String? gitUrlToWebUrlOrNull(String url) {
   if (!url.startsWith('git@') && !url.contains('://')) {
     return null;
@@ -413,7 +416,11 @@ String? gitUrlToWebUrlOrNull(String url) {
   if (path.endsWith('.git')) {
     path = path.substring(0, path.length - 4);
   }
-  return Uri(scheme: 'https', host: uri.host, path: path).toString();
+  return Uri(
+    scheme: 'https',
+    host: gitHostToWebHost(uri.host),
+    path: path,
+  ).toString();
 }
 
 /// `owner/name` of a GitHub web url, null if not on GitHub.

@@ -274,5 +274,13 @@ Future main() async {
       gitUrlToHttpsUri('https://gitlab.com/xxxxx/exp.dart'),
       Uri.parse('https://gitlab.com/xxxxx/exp.dart'),
     );
+    expect(
+      gitUrlToHttpsUri('git@ssh.bitbucket.org:tka2k/sprite_winter.git'),
+      Uri.parse('https://bitbucket.org/tka2k/sprite_winter.git'),
+    );
+    expect(
+      gitUrlGetHostname('git@ssh.bitbucket.org:tka2k/sprite_winter.git'),
+      'bitbucket.org',
+    );
   });
 }

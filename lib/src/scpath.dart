@@ -9,6 +9,8 @@ import 'package:tekartik_sc/git.dart';
 import 'package:tekartik_sc/hg.dart';
 import 'package:tekartik_sc/sc.dart';
 
+import 'git.dart' show gitHostToWebHost;
+
 /// Convert a uri to a convenient path part
 /// removing user information and scheme
 List<String> scUriToPathParts(String uri) {
@@ -36,6 +38,8 @@ List<String> scUriToPathParts(String uri) {
   if (userInfoIndex != -1) {
     domain = domain.substring(userInfoIndex + 1);
   }
+  // ssh.bitbucket.org checkouts stay in bitbucket.org
+  domain = gitHostToWebHost(domain);
 
   parts.insert(0, domain);
 

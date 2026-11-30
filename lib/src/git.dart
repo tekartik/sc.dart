@@ -115,7 +115,21 @@ String gitUrlGetHostname(String url) {
    */
 }
 
+/// The hosts that only serve ssh, to the host of their web site.
+const _gitSshHostToWebHost = {
+  // Bitbucket Cloud moved its ssh access there (2026).
+  'ssh.bitbucket.org': 'bitbucket.org',
+};
+
+/// The web (https) host of a git [host]: `ssh.bitbucket.org` is
+/// `bitbucket.org`, the others are unchanged.
+String gitHostToWebHost(String host) =>
+    _gitSshHostToWebHost[host.toLowerCase()] ?? host;
+
 /// Converts a git URL to an HTTPS URI.
+///
+/// git@github.com:tekartik/sc.dart.git => https://github.com/tekartik/sc.dart.git
+/// git@ssh.bitbucket.org:owner/repo.git => https://bitbucket.org/owner/repo.git
 Uri gitUrlToHttpsUri(String url) {
   var prefix = 'git@';
   if (url.startsWith(prefix)) {
@@ -124,7 +138,8 @@ Uri gitUrlToHttpsUri(String url) {
     if (colonIndex != -1 && (slashIndex == -1 || colonIndex < slashIndex)) {
       url = url.replaceFirst(':', '/');
     }
-    url = 'https://${url.substring(prefix.length)}';
+    var uri = Uri.parse('https://${url.substring(prefix.length)}');
+    return uri.replace(host: gitHostToWebHost(uri.host));
   }
 
   var uri = Uri.parse(url);

@@ -36,6 +36,12 @@ void defineTests() {
         'tekartik',
         'sc.dart.git',
       ]);
+      // Bitbucket Cloud ssh host, checked out in bitbucket.org
+      expect(scUriToPathParts('git@ssh.bitbucket.org:tka2k/escale'), [
+        'bitbucket.org',
+        'tka2k',
+        'escale',
+      ]);
     });
   });
 }

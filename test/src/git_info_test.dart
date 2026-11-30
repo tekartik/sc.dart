@@ -25,6 +25,15 @@ void defineTests() {
         gitUrlToWebUrlOrNull('git@bitbucket.org:tka2k/sprite_winter'),
         'https://bitbucket.org/tka2k/sprite_winter',
       );
+      // Bitbucket Cloud ssh host
+      expect(
+        gitUrlToWebUrlOrNull('git@ssh.bitbucket.org:tka2k/sprite_winter.git'),
+        'https://bitbucket.org/tka2k/sprite_winter',
+      );
+      expect(
+        gitUrlToWebUrlOrNull('ssh://git@ssh.bitbucket.org/tka2k/sprite_winter'),
+        'https://bitbucket.org/tka2k/sprite_winter',
+      );
       // Local
       expect(gitUrlToWebUrlOrNull('/tmp/origin.git'), isNull);
       expect(gitUrlToWebUrlOrNull('../origin'), isNull);
